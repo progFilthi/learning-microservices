@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: user-service
+
+
+
+#KC_client_secret=6QrNkSiCwEoATFnfnvJrQfm0t06o5IPR
