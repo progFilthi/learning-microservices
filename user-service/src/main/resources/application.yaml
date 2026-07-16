@@ -2,6 +2,21 @@ spring:
   application:
     name: user-service
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          #Tells Spring Security where to fetch public keys to validate JWTs.
+          issuer-uri: http://localhost:8080/realms/learning-microservices
+          jwk-set-uri: http://localhost:8080/realms/learning-microservices/protocol/openid-connect/certs
 
 
-#KC_client_secret=6QrNkSiCwEoATFnfnvJrQfm0t06o5IPR
+
+server:
+  port: 8081
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
