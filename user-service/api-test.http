@@ -1,0 +1,17 @@
+### Phase 1: Simulate Login & Exchange Credentials for JWT Token
+POST http://localhost:8080/realms/learning-microservices/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=user-service-client&grant_type=password&username=admin&password=admin
+
+> {%
+    client.global.set("auth_token", response.body.access_token);
+    client.log("Token successfully grabbed and saved!");
+%}
+
+###
+
+### Phase 2: Request Profile via API Gateway
+GET http://localhost:8082/api/v1/users/me
+Authorization: Bearer {{auth_token}}
+Accept: application/json

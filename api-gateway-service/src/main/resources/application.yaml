@@ -15,6 +15,7 @@ spring:
             - Path=/api/v1/users/**, /api/v1.auth/**
           filters:
             - StripPrefix=0 # Keep the full path intact when routing to user-service.
+            - TokenRelay= # This automatically passes the authorization bearer token down to U-ser
 
 
 eureka:
