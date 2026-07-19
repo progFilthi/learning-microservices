@@ -6,23 +6,13 @@ spring:
     gateway:
       discovery:
         locator:
-          enabled: true # Auto-creates based on Eureka services.
+          enabled: true
           lower-case-service-id: true
-      routes:
-        - id: user-service-route
-          uri: lb://USER-SERVICE # "lb://" triggers spring cloud load balancer.
-          predicates:
-            - Path=/api/v1/users/**, /api/v1.auth/**
-          filters:
-            - StripPrefix=0 # Keep the full path intact when routing to user-service.
-            - TokenRelay= # This automatically passes the authorization bearer token down to U-ser
-
 
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
-
 
 server:
   port: 8082

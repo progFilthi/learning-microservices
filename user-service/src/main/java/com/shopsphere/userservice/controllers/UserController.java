@@ -1,4 +1,4 @@
-package com.shopsphere.userservice;
+package com.shopsphere.userservice.controllers;
 
 
 import org.springframework.http.ResponseEntity;
@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api.v1/users")
+@RequestMapping("/api/v1/users")
 public class UserController {
 
     @GetMapping("/me")
